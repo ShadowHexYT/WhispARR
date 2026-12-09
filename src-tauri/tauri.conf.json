@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "WhispARR",
+  "version": "2.0.0",
+  "identifier": "app.whisparr.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1430",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "macOSPrivateApi": true,
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "dmg", "app"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.png", "icons/icon.icns", "icons/icon.ico"],
+    "publisher": "ShadowHexYT",
+    "shortDescription": "Local push-to-talk dictation",
+    "createUpdaterArtifacts": true,
+    "windows": { "nsis": { "installMode": "currentUser" } },
+    "macOS": { "minimumSystemVersion": "11.0", "entitlements": "Entitlements.plist", "infoPlist": "Info.plist" }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDkyN0U5NTM3NzE4NUZEM0YKUldRLy9ZVnhONVYra2hCcktucDJCYmlMWFhsb215ZDF4cWNYNnp5aFhTR0JYbXVVbTBFNGlxcmUK",
+      "endpoints": ["https://github.com/ShadowHexYT/WhispARR/releases/latest/download/latest.json"],
+      "windows": { "installMode": "passive" }
+    }
+  }
+}

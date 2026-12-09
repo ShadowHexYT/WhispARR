@@ -1,102 +1,37 @@
 {
   "name": "whisparr",
-  "version": "1.1.10",
   "private": true,
-  "description": "A fully local desktop dictation app with microphone selection and voice profile training.",
-  "main": "dist-electron/main/main.js",
-  "author": "AbsoluteZero",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Local-only push-to-talk dictation for Windows and macOS.",
   "scripts": {
-    "dev": "concurrently \"npm:dev:renderer\" \"npm:dev:electron:watch\" \"npm:dev:electron\"",
-    "dev:renderer": "vite",
-    "dev:electron:watch": "tsc -p tsconfig.electron.json --watch",
-    "dev:electron": "wait-on tcp:5173 dist-electron/main/main.js && electron .",
-    "build:icons": "node scripts/generate-icons.mjs",
-    "build": "npm run build:icons && npm run build:renderer && npm run build:electron",
-    "build:renderer": "vite build --base ./",
-    "build:electron": "tsc -p tsconfig.electron.json",
-    "dist": "npm run build && electron-builder && npm run verify:package",
-    "dist:publish": "npm run build && electron-builder --publish always && npm run verify:package",
-    "verify:package": "node scripts/verify-package.mjs",
-    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.electron.json"
-  },
-  "build": {
-    "appId": "com.local.whisparr",
-    "productName": "WhispARR",
-    "directories": {
-      "output": "release",
-      "buildResources": "build"
-    },
-    "files": [
-      "dist/**/*",
-      "dist-electron/**/*",
-      "package.json",
-      "assets/WhispARR new logo.png"
-    ],
-    "asarUnpack": [
-      "node_modules/uiohook-napi/**/*"
-    ],
-    "extraResources": [
-      {
-        "from": "assets/WhispARR new logo.png",
-        "to": "assets/WhispARR new logo.png"
-      },
-      {
-        "from": "runtime",
-        "to": "runtime",
-        "filter": [
-          "**/*"
-        ]
-      }
-    ],
-    "mac": {
-      "category": "public.app-category.productivity",
-      "target": [
-        "dmg",
-        "zip"
-      ],
-      "icon": "build/icon.png"
-    },
-    "win": {
-      "target": "nsis",
-      "icon": "build/icon.ico"
-    },
-    "publish": [
-      {
-        "provider": "github",
-        "owner": "ShadowHexYT",
-        "repo": "WhispARR"
-      }
-    ],
-    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
-    "dmg": {
-      "artifactName": "${productName}-${version}-mac-${arch}.${ext}"
-    },
-    "nsis": {
-      "artifactName": "${productName}-${version}-windows-${arch}.${ext}"
-    }
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "app": "tauri dev",
+    "app:build": "tauri build",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "electron-updater": "^6.8.3",
-    "extract-zip": "^2.0.1",
-    "lucide-react": "^0.577.0",
-    "motion": "^12.38.0",
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-opener": "^2",
+    "@tauri-apps/plugin-process": "^2",
+    "@tauri-apps/plugin-updater": "^2",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "uiohook-napi": "^1.5.4"
+    "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
+    "@tauri-apps/cli": "^2",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "^5.0.0",
-    "concurrently": "^9.0.1",
-    "electron": "^37.2.0",
-    "electron-builder": "^26.0.12",
-    "png-to-ico": "^3.0.1",
-    "sharp": "^0.34.5",
-    "to-ico": "^1.0.1",
     "typescript": "^5.8.3",
-    "vite": "^7.0.0",
-    "wait-on": "^8.0.1"
+    "vite": "^7.0.0"
   }
 }

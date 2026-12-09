@@ -1,75 +1,32 @@
 # WhispARR
 
-WhispARR is a fresh rebuild of the product as a cross-platform desktop app for Windows and macOS with a strict local-only processing model.
+Local push-to-talk dictation for Windows and macOS. Hold a key, talk, and your words are typed wherever your cursor is.
+Transcription runs on your computer with [whisper.cpp](https://github.com/ggml-org/whisper.cpp). There's no account, no cloud and no analytics.
 
 ## What it does
 
-- Lets the user select which microphone to use for dictation.
-- Stores settings and voice profiles only on the current device.
-- Records local audio in the renderer and sends it only to the Electron main process.
-- Supports local voice-profile training for speaker verification before transcription.
-- Runs transcription through a locally installed `whisper.cpp` binary and model file.
+- **Hold to talk** (Ctrl + Win on Windows, Fn on Mac). **Tap twice** for hands-free, **Esc** to cancel.
+- **Pill** at the bottom of the screen shows when it's listening. Click it to start or stop.
+- **Home**: every dictation, grouped by day, with search, copy and "transcribe again".
+- **Dictionary**: names and jargon spelled your way. Entries also hint the speech model.
+- **Snippets**: say "my email" and it types the full text.
+- **Style**: per-app writing rules (casual chats, formal email, code mode with symbols). Plain rules, no AI.
+- **Voice profiles**: train a voice print so it ignores other people near your mic.
+- **Themes**: Night Ink, Studio and Graphite, each with dark and light modes.
 
-## Local-only design
+## Develop
 
-- No cloud API integration is included.
-- No telemetry or analytics code is included.
-- No remote sync is included.
-- Voice profiles are stored as lightweight local embeddings in the Electron user-data folder.
-- Audio for transcription is written to a temporary local WAV file and deleted after the local binary finishes.
-
-## Development
+Needs Node 20+, Rust, CMake and (on Windows) LLVM/libclang for whisper.cpp bindings.
 
 ```bash
 npm install
-npm run dev
+npm run app        # tauri dev
+npm run app:build  # installers in src-tauri/target/release/bundle
 ```
 
-## Packaging
+On Windows, if LLVM isn't installed system-wide, set `LIBCLANG_PATH` to a folder containing `libclang.dll`.
 
-```bash
-npm run dist
-```
+## Release
 
-This is configured to build for:
-
-- Windows via NSIS
-- macOS via Electron Builder
-
-## Local speech engine requirement
-
-To keep transcription completely local, the app expects a local speech runtime:
-
-- A local `whisper.cpp` executable
-- A local Whisper model file
-
-The app can now:
-
-- Auto-search common local runtime folders
-- Auto-search packaged `runtime/` resources bundled with the installer
-- Configure the discovered binary and model automatically from Settings
-- Download and install the local runtime into the app data folder from inside the app on supported platforms
-
-## Packaging the runtime with the app
-
-If you want users to install the app and have dictation work immediately, place files here before
-running `npm run dist`:
-
-- `runtime/bin/whisper-cli.exe` on Windows or `runtime/bin/whisper-cli` on macOS
-- `runtime/models/<your-model>.bin` or `.gguf`
-
-Electron Builder will package that `runtime/` folder inside the app, and the app will auto-detect it on launch.
-
-## One-stop setup flow
-
-For the best first-run experience:
-
-- Ship packaged builds with the runtime already included under `runtime/`
-- Let users open the app and click `Install everything` only for lean builds or self-updating runtime installs
-- On macOS, `Install everything` can use Homebrew's `whisper-cpp` formula when available, then
-  falls back to building `whisper-cli` locally if no bundled runtime ships with the app
-
-The app then stores the runtime locally and only needs the user to:
-
-- Confirm or change the push-to-talk shortcut
-- Train a voice profile if speaker verification is desired
+Push a `vX.Y.Z` tag. GitHub Actions builds Windows and macOS (Apple silicon), signs the updater bundles, and publishes
+the release with `latest.json` for in-app updates. Release notes come from the matching section of `PATCH_NOTES.md`.

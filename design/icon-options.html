@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WhispARR icon options</title>
+<style>
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--foreground, #eee); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .opt { border: 1px solid var(--border, #333); border-radius: var(--radius, 12px); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .opt h3 { margin: 0; font-size: 14px; font-weight: 600; }
+  .opt p { margin: 0; font-size: 12px; color: var(--muted-foreground, #999); line-height: 1.45; }
+  .big { width: 100%; max-width: 168px; aspect-ratio: 1; align-self: center; }
+  .sizes { display: flex; align-items: flex-end; gap: 14px; justify-content: center; padding: 10px; border-radius: 10px; background: #202020; }
+  .sizes.light { background: #f3f3f3; }
+  .sizes svg:nth-child(1) { width: 48px; height: 48px; }
+  .sizes svg:nth-child(2) { width: 32px; height: 32px; }
+  .sizes svg:nth-child(3) { width: 16px; height: 16px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- shared ghost body: dome + 4 even scallops -->
+    <path id="ghost" d="M78 116a50 50 0 0 1 100 0v74q-6.25 14 -12.5 0t-12.5 0q-6.25 14 -12.5 0t-12.5 0q-6.25 14 -12.5 0t-12.5 0q-6.25 14 -12.5 0t-12.5 0z"/>
+    <linearGradient id="inkTile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26231f"/><stop offset="1" stop-color="#141210"/></linearGradient>
+    <linearGradient id="studioTile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1b1e"/><stop offset="1" stop-color="#08080a"/></linearGradient>
+    <linearGradient id="graphTile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3e3c4"/><stop offset="1" stop-color="#7cc9ff"/></linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc56b"/><stop offset="1" stop-color="#ff9f2e"/></linearGradient>
+
+    <!-- A: Night Ink ghost -->
+    <symbol id="iconA" viewBox="0 0 256 256">
+      <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#inkTile)"/>
+      <rect x="8.5" y="8.5" width="239" height="239" rx="55.5" fill="none" stroke="rgba(255,240,215,.10)"/>
+      <g transform="translate(-12 0)"><use href="#ghost" fill="#efe9dd" transform="translate(0 -6)"/>
+      <path d="M84 92 L172 120" stroke="#151412" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="108" cy="112" rx="15" ry="13" fill="#151412" transform="rotate(16 108 112)"/>
+      <circle cx="150" cy="118" r="7" fill="#151412"/>
+      <path d="M116 140q12 10 24 0" fill="none" stroke="#151412" stroke-width="5" stroke-linecap="round"/>
+      </g><!-- whisper lines -->
+      <path d="M184 104q10 12 0 24M198 94q18 22 0 44" fill="none" stroke="#c9b98f" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- B: Studio ghost made of sound bars -->
+    <symbol id="iconB" viewBox="0 0 256 256">
+      <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#studioTile)"/>
+      <rect x="8.5" y="8.5" width="239" height="239" rx="55.5" fill="none" stroke="rgba(255,255,255,.08)"/>
+      <g fill="url(#amber)" transform="translate(0 8)">
+        <path d="M74 120a54 54 0 0 1 108 0v6H74z"/>
+        <rect x="74" y="122" width="16" height="42" rx="8"/>
+        <rect x="97" y="122" width="16" height="60" rx="8"/>
+        <rect x="120" y="122" width="16" height="70" rx="8"/>
+        <rect x="143" y="122" width="16" height="60" rx="8"/>
+        <rect x="166" y="122" width="16" height="42" rx="8"/>
+      </g>
+      <path d="M82 96 L174 122" stroke="#0b0b0c" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="106" cy="112" rx="14" ry="12" fill="#0b0b0c" transform="rotate(16 106 112)"/>
+      <circle cx="150" cy="118" r="7" fill="#0b0b0c"/>
+      <circle cx="196" cy="58" r="9" fill="#ff5a4e"/>
+    </symbol>
+
+    <!-- C: Graphite ghost cut from a speech bubble -->
+    <symbol id="iconC" viewBox="0 0 256 256">
+      <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#graphTile)"/>
+      <use href="#ghost" fill="#0f1012" transform="translate(0 -6)"/>
+      <path d="M84 92 L172 120" stroke="url(#graphTile)" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="108" cy="112" rx="15" ry="13" fill="url(#graphTile)" transform="rotate(16 108 112)"/>
+      <circle cx="150" cy="118" r="7" fill="#a3e3c4"/>
+      <g fill="#a3e3c4">
+        <rect x="111" y="140" width="6" height="16" rx="3"/>
+        <rect x="125" y="134" width="6" height="28" rx="3"/>
+        <rect x="139" y="140" width="6" height="16" rx="3"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="grid">
+  <div class="opt">
+    <svg class="big"><use href="#iconA"/></svg>
+    <h3>A  Night Ink</h3>
+    <p>The pirate ghost redrawn flat: cream ghost, eye patch, small smile, two whisper lines on a warm charcoal tile. Matches the default theme.</p>
+    <div class="sizes"><svg><use href="#iconA"/></svg><svg><use href="#iconA"/></svg><svg><use href="#iconA"/></svg></div>
+    <div class="sizes light"><svg><use href="#iconA"/></svg><svg><use href="#iconA"/></svg><svg><use href="#iconA"/></svg></div>
+  </div>
+  <div class="opt">
+    <svg class="big"><use href="#iconB"/></svg>
+    <h3>B  Sound ghost</h3>
+    <p>The ghost's tail is five sound bars, mirrored so it stays balanced. Amber on black, with a red on-air dot.</p>
+    <div class="sizes"><svg><use href="#iconB"/></svg><svg><use href="#iconB"/></svg><svg><use href="#iconB"/></svg></div>
+    <div class="sizes light"><svg><use href="#iconB"/></svg><svg><use href="#iconB"/></svg><svg><use href="#iconB"/></svg></div>
+  </div>
+  <div class="opt">
+    <svg class="big"><use href="#iconC"/></svg>
+    <h3>C  Mint cutout</h3>
+    <p>A dark ghost cut out of a mint-to-sky tile, with a three-bar mouth that reads as a voice meter. Brightest on the taskbar.</p>
+    <div class="sizes"><svg><use href="#iconC"/></svg><svg><use href="#iconC"/></svg><svg><use href="#iconC"/></svg></div>
+    <div class="sizes light"><svg><use href="#iconC"/></svg><svg><use href="#iconC"/></svg><svg><use href="#iconC"/></svg></div>
+  </div>
+</div>
+</body>
+</html>

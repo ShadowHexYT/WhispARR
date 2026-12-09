@@ -1,4 +1,4 @@
-name: Release Builds
+name: Release
 
 on:
   push:
@@ -18,73 +18,51 @@ jobs:
         include:
           - os: windows-latest
             label: Windows
-            build_command: npx electron-builder --win nsis --publish never
-            release_files: |
-              release/*-windows-*.exe
-              release/*-windows-*.exe.blockmap
-              release/latest.yml
+            args: ""
           - os: macos-latest
-            label: macOS
-            build_command: npx electron-builder --mac dmg zip --publish never
-            release_files: |
-              release/latest-mac.yml
-              release/*-mac-*.dmg
-              release/*-mac-*.dmg.blockmap
-              release/*-mac-*.zip
-              release/*-mac-*.zip.blockmap
+            label: macOS (Apple silicon)
+            args: "--target aarch64-apple-darwin"
 
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      - name: Generate release notes
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: node scripts/write-release-notes.mjs "${{ github.ref_name }}" release-notes.txt
-
-      - name: Create or update GitHub release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          tag_name: ${{ github.ref_name }}
-          body_path: release-notes.txt
-          draft: false
-          prerelease: false
-          generate_release_notes: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          targets: ${{ matrix.os == 'macos-latest' && 'aarch64-apple-darwin' || '' }}
 
-      - name: Install dependencies
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - name: Install frontend packages
         run: npm ci
 
-      - name: Stage bundled mac runtime
-        if: matrix.os == 'macos-latest'
+      - name: Release notes from PATCH_NOTES.md
+        id: notes
+        shell: bash
         run: |
-          mkdir -p runtime/bin
-          brew install whisper-cpp
-          cp "$(brew --prefix whisper-cpp)/bin/whisper-cli" runtime/bin/whisper-cli
-          chmod +x runtime/bin/whisper-cli
+          version="${GITHUB_REF_NAME#v}"
+          {
+            echo "body<<WHISPARR_NOTES"
+            awk -v v="## $version" '$0==v{f=1;next} /^## /{if(f)exit} f' PATCH_NOTES.md
+            echo "WHISPARR_NOTES"
+          } >> "$GITHUB_OUTPUT"
 
-      - name: Build application
-        run: npm run build
-
-      - name: Build release artifacts
-        run: ${{ matrix.build_command }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Upload release artifacts
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ github.ref_name }}
-          files: ${{ matrix.release_files }}
-          append_body: false
-          fail_on_unmatched_files: false
+      - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: WhispARR ${{ github.ref_name }}
+          releaseBody: ${{ steps.notes.outputs.body }}
+          releaseDraft: false
+          prerelease: false
+          includeUpdaterJson: true
+          args: ${{ matrix.args }}

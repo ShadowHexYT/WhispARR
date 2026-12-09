@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhispARR 2.0 mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #050506; color: #ddd; font-family: Inter, system-ui, sans-serif; padding: 40px 32px 80px; }
+  .page-title { font: 600 22px Inter; color: #fff; margin-bottom: 6px; }
+  .page-sub { color: #8a8a8a; font-size: 14px; margin-bottom: 36px; }
+  .option { margin-bottom: 64px; }
+  .option-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+  .option-head h2 { font: 600 18px Inter; color: #fff; }
+  .option-head p { color: #8a8a8a; font-size: 13.5px; max-width: 760px; }
+  .tag { font: 500 12px "JetBrains Mono", monospace; color: #050506; background: #e8e8e8; padding: 3px 8px; border-radius: 6px; }
+  svg.i { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  .win { width: 1180px; height: 740px; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 80px rgba(0,0,0,.6); }
+  .titlebar { height: 34px; display: flex; align-items: center; flex: none; }
+  .titlebar .t { flex: 1; padding-left: 14px; font-size: 12px; }
+  .wbtn { width: 46px; height: 34px; display: grid; place-items: center; font-size: 13px; }
+  .wbtn:last-child:hover { background: #c42b1c; color: #fff; }
+  .body { flex: 1; display: flex; min-height: 0; }
+  .pills { display: flex; gap: 28px; align-items: center; padding: 26px 28px; border-radius: 12px; margin-top: 16px; width: 1180px; flex-wrap: wrap; }
+  .pill-cell { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .pill-cell small { font-size: 11.5px; opacity: .6; }
+  .bars { display: flex; align-items: center; gap: 2.5px; height: 18px; }
+  .bars i { display: block; width: 3px; border-radius: 2px; background: currentColor; }
+
+  /* ===================== A  NIGHT INK ===================== */
+  .A { --bg:#151412; --panel:#1c1a17; --panel2:#23211d; --line:rgba(255,246,230,.07); --text:#efe9dd; --muted:#9a9384; --accent:#c9b98f; --sage:#9fb39a; }
+  .A .win { background: var(--bg); color: var(--text); font-family: Inter; }
+  .A .titlebar { background: var(--bg); color: var(--muted); }
+  .A .side { width: 228px; padding: 10px 14px 16px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--line); }
+  .A .brand { display: flex; align-items: center; gap: 10px; padding: 6px 10px 22px; font: 600 21px Fraunces; letter-spacing: .2px; }
+  .A .brand .mark { width: 26px; height: 26px; border-radius: 8px; background: var(--text); color: var(--bg); display: grid; place-items: center; font-size: 15px; }
+  .A .nav { display: flex; align-items: center; gap: 11px; padding: 8px 10px; border-radius: 8px; color: var(--muted); font-size: 14px; }
+  .A .nav.on { background: var(--panel2); color: var(--text); }
+  .A .nav svg { font-size: 16px; }
+  .A .side .spacer { flex: 1; }
+  .A .usage { margin: 0 4px 10px; padding: 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  .A .usage b { display: block; color: var(--text); font: 600 15px Inter; margin-bottom: 2px; }
+  .A .main { flex: 1; overflow: hidden; padding: 30px 56px; }
+  .A .top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 26px; }
+  .A h1 { font: 400 38px/1.1 Fraunces; letter-spacing: -.2px; }
+  .A h1 em { font-style: italic; color: var(--accent); }
+  .A .chips { display: flex; gap: 8px; }
+  .A .chip { display: flex; gap: 7px; align-items: center; padding: 7px 12px; border-radius: 99px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .A .chip b { color: var(--text); font-weight: 600; }
+  .A .hero { display: flex; justify-content: space-between; align-items: center; padding: 22px 26px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); margin-bottom: 30px; }
+  .A .hero h3 { font: 400 22px Fraunces; margin-bottom: 6px; }
+  .A .hero p { color: var(--muted); font-size: 14px; }
+  .A kbd { font: 500 12px "JetBrains Mono"; padding: 3px 7px; border-radius: 6px; background: var(--panel2); border: 1px solid var(--line); border-bottom-width: 2px; color: var(--text); }
+  .A .btn { background: var(--text); color: var(--bg); border-radius: 99px; padding: 10px 18px; font: 600 13.5px Inter; display: flex; gap: 8px; align-items: center; }
+  .A .day { font: 500 12px Inter; color: var(--muted); margin: 0 0 8px; }
+  .A .list { border-radius: 14px; border: 1px solid var(--line); margin-bottom: 22px; overflow: hidden; }
+  .A .row { display: grid; grid-template-columns: 86px 1fr auto; gap: 18px; padding: 14px 20px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.55; }
+  .A .row:first-child { border-top: 0; }
+  .A .row time { color: var(--muted); font: 400 12.5px "JetBrains Mono"; padding-top: 3px; }
+  .A .row .acts { display: flex; gap: 4px; color: var(--muted); opacity: 0; }
+  .A .row.hover { background: var(--panel); }
+  .A .row.hover .acts { opacity: 1; }
+  .A .row .acts span { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 7px; }
+  .A .row .acts span:hover { background: var(--panel2); }
+  .A .app { font-size: 12px; color: var(--muted); display: block; margin-top: 3px; }
+  .A .pills { background: #2a2822; }
+  .A .fp { display: flex; align-items: center; gap: 10px; background: #0d0c0b; color: #efe9dd; border: 1px solid rgba(255,255,255,.08); border-radius: 99px; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+  .A .fp.idle { width: 44px; height: 10px; opacity: .8; }
+  .A .fp.rec { padding: 9px 16px; }
+  .A .fp .dot { width: 7px; height: 7px; border-radius: 50%; background: #e0715f; }
+  .A .fp .lock { color: var(--accent); font-size: 13px; }
+  .A .fp .x { width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,.1); display: grid; place-items: center; font-size: 11px; }
+  .A .fp.err { padding: 9px 16px; font-size: 12.5px; color: #e9a497; }
+
+  /* ===================== B  STUDIO ===================== */
+  .B { --bg:#0b0b0c; --panel:#121214; --panel2:#19191c; --line:rgba(255,255,255,.07); --text:#ececec; --muted:#7d7d84; --accent:#ffb547; --on:#ff5a4e; }
+  .B .win { background: var(--bg); color: var(--text); font-family: "Space Grotesk"; }
+  .B .titlebar { background: var(--bg); color: var(--muted); border-bottom: 1px solid var(--line); }
+  .B .titlebar .t { font: 500 11.5px "JetBrains Mono"; letter-spacing: .5px; }
+  .B .rail { width: 68px; border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0; }
+  .B .rail .logo { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: #111; display: grid; place-items: center; font-size: 18px; margin-bottom: 14px; }
+  .B .rail .r { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 11px; color: var(--muted); font-size: 19px; position: relative; }
+  .B .rail .r.on { color: var(--accent); background: var(--panel2); }
+  .B .rail .r.on::before { content: ""; position: absolute; left: -13px; top: 11px; width: 3px; height: 20px; border-radius: 3px; background: var(--accent); }
+  .B .rail .sp { flex: 1; }
+  .B .main { flex: 1; display: grid; grid-template-columns: 1fr 330px; min-width: 0; }
+  .B .col { padding: 26px 32px; overflow: hidden; }
+  .B .onair { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(180deg, var(--panel2), var(--panel)); margin-bottom: 24px; }
+  .B .lamp { display: flex; align-items: center; gap: 12px; font: 600 12px "JetBrains Mono"; letter-spacing: 2px; color: var(--muted); }
+  .B .lamp i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3f; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+  .B .onair h3 { font: 600 20px "Space Grotesk"; margin-top: 8px; }
+  .B .onair p { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+  .B kbd { font: 500 12px "JetBrains Mono"; padding: 3px 7px; border-radius: 5px; background: #000; border: 1px solid #2a2a2f; color: var(--accent); }
+  .B .meter { display: flex; gap: 3px; align-items: flex-end; height: 44px; }
+  .B .meter i { width: 5px; border-radius: 1px; background: #26262b; }
+  .B .meter i.l { background: var(--accent); opacity: .85; }
+  .B .hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .B .hdr h2 { font: 600 15px "Space Grotesk"; }
+  .B .search { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; width: 220px; }
+  .B .take { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); align-items: start; }
+  .B .take .no { font: 500 12px "JetBrains Mono"; color: var(--muted); padding-top: 2px; }
+  .B .take p { font: 400 14.5px/1.55 Inter; color: var(--text); }
+  .B .take .meta { display: flex; gap: 14px; margin-top: 6px; font: 400 11.5px "JetBrains Mono"; color: var(--muted); }
+  .B .take .wave { width: 90px; height: 22px; color: #3a3a40; }
+  .B .take.hover .wave { color: var(--accent); }
+  .B .side2 { border-left: 1px solid var(--line); padding: 26px 24px; display: flex; flex-direction: column; gap: 14px; background: var(--panel); }
+  .B .counter { font: 500 46px/1 "JetBrains Mono"; color: var(--text); letter-spacing: -1px; }
+  .B .counter small { font-size: 14px; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+  .B .lbl { font: 500 11px "JetBrains Mono"; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .B .kv { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .B .kv > div { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--bg); }
+  .B .kv b { display: block; font: 500 20px "JetBrains Mono"; margin-top: 4px; }
+  .B .spark { height: 70px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 10px; }
+  .B .prof { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--bg); font-size: 13.5px; }
+  .B .prof .av { width: 30px; height: 30px; border-radius: 8px; background: #2a2116; color: var(--accent); display: grid; place-items: center; }
+  .B .prof small { display: block; color: var(--muted); font-size: 11.5px; }
+  .B .pills { background: #17171a; }
+  .B .fp { display: flex; align-items: center; gap: 10px; background: #000; color: var(--accent); border: 1px solid #2c2c31; border-radius: 10px; font: 500 11.5px "JetBrains Mono"; }
+  .B .fp.idle { width: 54px; height: 8px; border-radius: 4px; }
+  .B .fp.rec { padding: 8px 12px; }
+  .B .fp .on { width: 8px; height: 8px; border-radius: 50%; background: var(--on); box-shadow: 0 0 8px var(--on); }
+  .B .fp .tc { color: #ececec; }
+  .B .fp.err { padding: 8px 12px; color: #ff8a7f; }
+
+  /* ===================== C  GRAPHITE ===================== */
+  .C { --bg:#0f1012; --panel:#16171a; --panel2:#1d1f23; --line:rgba(255,255,255,.065); --text:#f0f1f3; --muted:#8b8f98; --accent:#a3e3c4; --accent2:#7cc9ff; }
+  .C .win { background: var(--bg); color: var(--text); font-family: "Plus Jakarta Sans"; }
+  .C .titlebar { background: var(--bg); color: var(--muted); }
+  .C .side { width: 236px; padding: 6px 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+  .C .brand { display: flex; align-items: center; gap: 10px; padding: 6px 10px 18px; font: 700 17px "Plus Jakarta Sans"; }
+  .C .brand .mark { width: 28px; height: 28px; border-radius: 9px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #0f1012; display: grid; place-items: center; font-size: 15px; }
+  .C .grp { font: 600 11px "Plus Jakarta Sans"; color: var(--muted); padding: 14px 10px 6px; }
+  .C .nav { display: flex; align-items: center; gap: 11px; padding: 8px 10px; border-radius: 9px; color: #b5b9c2; font-size: 14px; }
+  .C .nav svg { font-size: 16px; }
+  .C .nav.on { background: var(--panel2); color: var(--text); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+  .C .nav .n { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+  .C .side .spacer { flex: 1; }
+  .C .main { flex: 1; background: var(--panel); border-top-left-radius: 14px; border-left: 1px solid var(--line); border-top: 1px solid var(--line); padding: 28px 36px; overflow: hidden; }
+  .C .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+  .C h1 { font: 700 26px "Plus Jakarta Sans"; }
+  .C .top p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .C .seg { display: flex; padding: 3px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  .C .seg span { padding: 6px 12px; border-radius: 7px; }
+  .C .seg .on { background: var(--panel2); color: var(--text); }
+  .C .stats { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+  .C .st { border-radius: 14px; padding: 16px 18px; background: var(--panel2); border: 1px solid var(--line); position: relative; overflow: hidden; }
+  .C .st::after { content: ""; position: absolute; right: -30px; top: -30px; width: 90px; height: 90px; border-radius: 50%; background: var(--h); opacity: .12; filter: blur(20px); }
+  .C .st .ic { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: color-mix(in srgb, var(--h) 18%, transparent); color: var(--h); font-size: 15px; margin-bottom: 12px; }
+  .C .st small { color: var(--muted); font-size: 12.5px; }
+  .C .st b { display: block; font: 700 26px "Plus Jakarta Sans"; margin-top: 2px; }
+  .C .st .ch { position: absolute; right: 16px; top: 18px; font-size: 11.5px; padding: 2px 8px; border-radius: 99px; background: rgba(163,227,196,.12); color: var(--accent); }
+  .C .tip { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); margin-bottom: 22px; font-size: 13.5px; color: #c4c8d0; }
+  .C .tip .ic { color: var(--accent); font-size: 18px; }
+  .C .tip .sp { flex: 1; }
+  .C .tip .ghost { color: var(--muted); font-size: 13px; }
+  .C kbd { font: 500 12px "JetBrains Mono"; padding: 2px 7px; border-radius: 6px; background: var(--panel2); border: 1px solid var(--line); color: var(--text); }
+  .C .hist { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .C .hist h2 { font: 700 15px "Plus Jakarta Sans"; }
+  .C .search { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 7px 11px; width: 240px; }
+  .C .card { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 4px 6px; }
+  .C .day { font: 600 11.5px "Plus Jakarta Sans"; color: var(--muted); padding: 12px 12px 4px; }
+  .C .row { display: grid; grid-template-columns: 28px 1fr 70px auto; gap: 12px; align-items: start; padding: 11px 12px; border-radius: 10px; font-size: 14px; line-height: 1.55; }
+  .C .row.hover { background: var(--panel2); }
+  .C .row .ai { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; font-size: 13px; background: color-mix(in srgb, var(--h) 16%, transparent); color: var(--h); margin-top: 1px; }
+  .C .row time { color: var(--muted); font-size: 12px; text-align: right; padding-top: 2px; }
+  .C .row .acts { display: flex; gap: 2px; color: var(--muted); opacity: 0; }
+  .C .row.hover .acts { opacity: 1; }
+  .C .row .acts span { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 7px; }
+  .C .pills { background: #1b1c20; }
+  .C .fp { display: flex; align-items: center; gap: 10px; background: rgba(22,23,26,.96); color: var(--text); border: 1px solid rgba(255,255,255,.1); border-radius: 99px; box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 0 0 4px rgba(163,227,196,.05); font-size: 12.5px; }
+  .C .fp.idle { width: 40px; height: 12px; }
+  .C .fp.rec { padding: 7px 8px 7px 14px; color: var(--accent); }
+  .C .fp .b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: var(--text); font-size: 11px; }
+  .C .fp .b.stop { background: var(--accent); color: #0f1012; }
+  .C .fp.err { padding: 7px 14px; color: #ffa59a; }
+  @media (max-width: 900px) { body { zoom: .565; padding: 0; background: transparent; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/></symbol>
+  <symbol id="snip" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
+  <symbol id="style" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.8c1.8.7 3 2.4 3.5 5.2"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="redo" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5"/><path d="M20 3v5.5h-5.5"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="flame" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2.2-4.8C9.5 10 10 11 11 11.5 10.5 8 12 5 12 3z"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="speed" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/></symbol>
+  <symbol id="text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></symbol>
+  <symbol id="slack" viewBox="0 0 24 24"><path d="M8 4v6M16 14v6M4 16h6M14 8h6"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="8" r="1"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="wave" viewBox="0 0 90 22" preserveAspectRatio="none"><path d="M0 11 C6 11 6 4 12 4 S18 17 24 17 30 7 36 7 42 14 48 14 54 2 60 2 66 19 72 19 78 9 84 9 87 11 90 11" stroke-width="1.6"/></symbol>
+  <symbol id="min" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="max" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+</svg>
+
+<div class="page-title">WhispARR 2.0: pick a direction</div>
+<div class="page-sub">Three dark takes on Wispr Flow's calm. Each shows the Home hub and the Flow pill in its five states. Hover states are drawn on the second history row.</div>
+
+<!-- ===================== A ===================== -->
+<section class="option A">
+  <div class="option-head"><span class="tag">A</span><h2>Night Ink</h2><p>Closest to Flow. Warm charcoal paper, cream text, Fraunces serif headings, one calm card per section. Feels like a quiet writing tool.</p></div>
+  <div class="win">
+    <div class="titlebar"><div class="t">WhispARR</div><div class="wbtn"><svg class="i"><use href="#min"/></svg></div><div class="wbtn"><svg class="i"><use href="#max"/></svg></div><div class="wbtn"><svg class="i"><use href="#x"/></svg></div></div>
+    <div class="body">
+      <aside class="side">
+        <div class="brand"><div class="mark"><svg class="i"><use href="#mic"/></svg></div>WhispARR</div>
+        <div class="nav on"><svg class="i"><use href="#home"/></svg>Home</div>
+        <div class="nav"><svg class="i"><use href="#book"/></svg>Dictionary</div>
+        <div class="nav"><svg class="i"><use href="#snip"/></svg>Snippets</div>
+        <div class="nav"><svg class="i"><use href="#style"/></svg>Style</div>
+        <div class="nav"><svg class="i"><use href="#users"/></svg>Voice profiles</div>
+        <div class="spacer"></div>
+        <div class="usage"><b>Hunter</b>Voice check on, engine ready</div>
+        <div class="nav"><svg class="i"><use href="#gear"/></svg>Settings</div>
+        <div class="nav"><svg class="i"><use href="#help"/></svg>Help</div>
+      </aside>
+      <main class="main">
+        <div class="top">
+          <h1>Good evening, <em>Hunter</em></h1>
+          <div class="chips">
+            <div class="chip"><svg class="i"><use href="#flame"/></svg><b>12</b> day streak</div>
+            <div class="chip"><svg class="i"><use href="#text"/></svg><b>8,412</b> words</div>
+            <div class="chip"><svg class="i"><use href="#speed"/></svg><b>142</b> wpm</div>
+          </div>
+        </div>
+        <div class="hero">
+          <div><h3>Hold <kbd>Ctrl</kbd> <kbd>Win</kbd> and speak in any app</h3><p>Double tap to go hands-free. Press <kbd>Esc</kbd> to cancel.</p></div>
+          <div class="btn"><svg class="i"><use href="#mic"/></svg>Try it here</div>
+        </div>
+        <div class="day">Today</div>
+        <div class="list">
+          <div class="row"><time>9:41 PM</time><div>Hey, can we push the sync to Thursday? I still need to finish the review on the Refract layout presets.<span class="app">Slack</span></div><div class="acts"></div></div>
+          <div class="row hover"><time>8:12 PM</time><div>Thanks for the quick turnaround on this. I'll send the final numbers over tomorrow morning once the report finishes running.<span class="app">Outlook</span></div><div class="acts"><span><svg class="i"><use href="#copy"/></svg></span><span><svg class="i"><use href="#redo"/></svg></span><span><svg class="i"><use href="#dots"/></svg></span></div></div>
+          <div class="row"><time>6:03 PM</time><div>Refactor the useAudioRecorder hook so it returns the level as a ref instead of state.<span class="app">VS Code</span></div><div class="acts"></div></div>
+        </div>
+        <div class="day">Yesterday</div>
+        <div class="list">
+          <div class="row"><time>11:20 PM</time><div>Pick up eggs, oat milk and the good coffee on the way home.<span class="app">Notes</span></div><div class="acts"></div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="pills">
+    <div class="pill-cell"><div class="fp idle"></div><small>Idle (always shown)</small></div>
+    <div class="pill-cell"><div class="fp rec"><span class="dot"></span><span class="bars"><i style="height:5px"></i><i style="height:11px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:14px"></i><i style="height:6px"></i><i style="height:12px"></i><i style="height:4px"></i></span></div><small>Listening (hold)</small></div>
+    <div class="pill-cell"><div class="fp rec"><svg class="i lock"><use href="#lock"/></svg><span class="bars"><i style="height:7px"></i><i style="height:13px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:5px"></i><i style="height:10px"></i></span><span class="x"><svg class="i"><use href="#stop"/></svg></span></div><small>Hands-free</small></div>
+    <div class="pill-cell"><div class="fp rec"><span class="bars" style="opacity:.45"><i style="height:4px"></i><i style="height:4px"></i><i style="height:4px"></i><i style="height:4px"></i><i style="height:4px"></i><i style="height:4px"></i></span></div><small>Transcribing</small></div>
+    <div class="pill-cell"><div class="fp err">Didn't catch that. Copied nothing.</div><small>Error</small></div>
+  </div>
+</section>
+
+<!-- ===================== B ===================== -->
+<section class="option B">
+  <div class="option-head"><span class="tag">B</span><h2>Studio</h2><p>Recording-booth language. Near-black, amber VU accent, red ON AIR lamp while you talk, takes numbered like a session log with their own waveform, a tape-counter word total. Icon rail plus a stats column.</p></div>
+  <div class="win">
+    <div class="titlebar"><div class="t">WHISPARR</div><div class="wbtn"><svg class="i"><use href="#min"/></svg></div><div class="wbtn"><svg class="i"><use href="#max"/></svg></div><div class="wbtn"><svg class="i"><use href="#x"/></svg></div></div>
+    <div class="body">
+      <nav class="rail">
+        <div class="logo"><svg class="i"><use href="#mic"/></svg></div>
+        <div class="r on"><svg class="i"><use href="#home"/></svg></div>
+        <div class="r"><svg class="i"><use href="#book"/></svg></div>
+        <div class="r"><svg class="i"><use href="#snip"/></svg></div>
+        <div class="r"><svg class="i"><use href="#style"/></svg></div>
+        <div class="r"><svg class="i"><use href="#users"/></svg></div>
+        <div class="sp"></div>
+        <div class="r"><svg class="i"><use href="#help"/></svg></div>
+        <div class="r"><svg class="i"><use href="#gear"/></svg></div>
+      </nav>
+      <div class="main">
+        <div class="col">
+          <div class="onair">
+            <div><div class="lamp"><i></i>STANDBY</div><h3>Hold <kbd>Ctrl</kbd> <kbd>Win</kbd> to record</h3><p>Double tap to lock. <kbd>Esc</kbd> drops the take.</p></div>
+            <div class="meter"><i style="height:20%" class="l"></i><i style="height:35%" class="l"></i><i style="height:55%" class="l"></i><i style="height:40%" class="l"></i><i style="height:25%"></i><i style="height:15%"></i><i style="height:30%"></i><i style="height:20%"></i><i style="height:12%"></i><i style="height:18%"></i><i style="height:10%"></i><i style="height:8%"></i></div>
+          </div>
+          <div class="hdr"><h2>Today's takes</h2><div class="search"><svg class="i"><use href="#search"/></svg>Search takes</div></div>
+          <div class="take"><span class="no">#214</span><div><p>Hey, can we push the sync to Thursday? I still need to finish the review on the Refract layout presets.</p><div class="meta"><span>9:41 PM</span><span>Slack</span><span>0:06</span></div></div><svg class="wave"><use href="#wave"/></svg></div>
+          <div class="take hover"><span class="no">#213</span><div><p>Thanks for the quick turnaround on this. I'll send the final numbers over tomorrow morning once the report finishes running.</p><div class="meta"><span>8:12 PM</span><span>Outlook</span><span>0:09</span></div></div><svg class="wave"><use href="#wave"/></svg></div>
+          <div class="take"><span class="no">#212</span><div><p>Refactor the useAudioRecorder hook so it returns the level as a ref instead of state.</p><div class="meta"><span>6:03 PM</span><span>VS Code</span><span>0:05</span></div></div><svg class="wave"><use href="#wave"/></svg></div>
+        </div>
+        <aside class="side2">
+          <div><div class="lbl">Words dictated</div><div class="counter">008,412<small>this week</small></div></div>
+          <div class="kv"><div><div class="lbl">Avg speed</div><b>142 wpm</b></div><div><div class="lbl">Streak</div><b>12 days</b></div><div><div class="lbl">Time saved</div><b>2h 41m</b></div><div><div class="lbl">Takes</div><b>214</b></div></div>
+          <div class="spark"><svg viewBox="0 0 270 50" width="100%" height="100%" preserveAspectRatio="none"><path d="M0 40 L38 34 L77 38 L115 22 L154 26 L192 12 L231 18 L270 6" fill="none" stroke="#ffb547" stroke-width="2"/></svg></div>
+          <div class="lbl" style="margin-top:6px">On the mic</div>
+          <div class="prof"><div class="av"><svg class="i"><use href="#mic"/></svg></div><div>Hunter<small>Voice check on</small></div></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <div class="pills">
+    <div class="pill-cell"><div class="fp idle"></div><small>Idle (always shown)</small></div>
+    <div class="pill-cell"><div class="fp rec"><span class="on"></span><span class="bars"><i style="height:5px"></i><i style="height:11px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:14px"></i><i style="height:6px"></i><i style="height:12px"></i></span><span class="tc">0:04</span></div><small>On air (hold)</small></div>
+    <div class="pill-cell"><div class="fp rec"><span class="on"></span><svg class="i"><use href="#lock"/></svg><span class="bars"><i style="height:7px"></i><i style="height:13px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:5px"></i></span><span class="tc">0:31</span></div><small>Locked (hands-free)</small></div>
+    <div class="pill-cell"><div class="fp rec">WRITING<span class="bars" style="opacity:.4"><i style="height:3px"></i><i style="height:3px"></i><i style="height:3px"></i></span></div><small>Transcribing</small></div>
+    <div class="pill-cell"><div class="fp err">NO SIGNAL. CHECK MIC</div><small>Error</small></div>
+  </div>
+</section>
+
+<!-- ===================== C ===================== -->
+<section class="option C">
+  <div class="option-head"><span class="tag">C</span><h2>Graphite</h2><p>Crisp modern tool. Neutral graphite, mint signal colour, Plus Jakarta Sans, the page sits on a raised sheet beside the sidebar, colour-coded stat tiles and app icons on every history row.</p></div>
+  <div class="win">
+    <div class="titlebar"><div class="t"></div><div class="wbtn"><svg class="i"><use href="#min"/></svg></div><div class="wbtn"><svg class="i"><use href="#max"/></svg></div><div class="wbtn"><svg class="i"><use href="#x"/></svg></div></div>
+    <div class="body">
+      <aside class="side">
+        <div class="brand"><div class="mark"><svg class="i"><use href="#mic"/></svg></div>WhispARR</div>
+        <div class="nav on"><svg class="i"><use href="#home"/></svg>Home</div>
+        <div class="grp">Personalize</div>
+        <div class="nav"><svg class="i"><use href="#book"/></svg>Dictionary<span class="n">48</span></div>
+        <div class="nav"><svg class="i"><use href="#snip"/></svg>Snippets<span class="n">6</span></div>
+        <div class="nav"><svg class="i"><use href="#style"/></svg>Style</div>
+        <div class="nav"><svg class="i"><use href="#users"/></svg>Voice profiles</div>
+        <div class="spacer"></div>
+        <div class="nav"><svg class="i"><use href="#gear"/></svg>Settings</div>
+        <div class="nav"><svg class="i"><use href="#help"/></svg>Help</div>
+      </aside>
+      <main class="main">
+        <div class="top"><div><h1>Welcome back, Hunter</h1><p>Hold <kbd>Ctrl</kbd> <kbd>Win</kbd> anywhere to dictate.</p></div><div class="seg"><span class="on">Week</span><span>Month</span><span>All time</span></div></div>
+        <div class="stats">
+          <div class="st" style="--h:#a3e3c4"><div class="ic"><svg class="i"><use href="#text"/></svg></div><small>Words dictated</small><b>8,412</b><span class="ch">+18%</span></div>
+          <div class="st" style="--h:#7cc9ff"><div class="ic"><svg class="i"><use href="#speed"/></svg></div><small>Avg speed</small><b>142 wpm</b></div>
+          <div class="st" style="--h:#ffb86b"><div class="ic"><svg class="i"><use href="#flame"/></svg></div><small>Streak</small><b>12 days</b></div>
+          <div class="st" style="--h:#c9a7ff"><div class="ic"><svg class="i"><use href="#clock"/></svg></div><small>Time saved</small><b>2h 41m</b></div>
+        </div>
+        <div class="tip"><svg class="i ic"><use href="#lock"/></svg><span>Double tap the shortcut to go hands-free. Tap once more to finish.</span><span class="sp"></span><span class="ghost">Dismiss</span></div>
+        <div class="hist"><h2>History</h2><div class="search"><svg class="i"><use href="#search"/></svg>Search what you said</div></div>
+        <div class="card">
+          <div class="day">Today</div>
+          <div class="row"><span class="ai" style="--h:#c9a7ff"><svg class="i"><use href="#slack"/></svg></span><div>Hey, can we push the sync to Thursday? I still need to finish the review on the Refract layout presets.</div><time>9:41 PM</time><div class="acts"></div></div>
+          <div class="row hover"><span class="ai" style="--h:#7cc9ff"><svg class="i"><use href="#mail"/></svg></span><div>Thanks for the quick turnaround on this. I'll send the final numbers over tomorrow morning once the report finishes running.</div><time>8:12 PM</time><div class="acts"><span><svg class="i"><use href="#copy"/></svg></span><span><svg class="i"><use href="#redo"/></svg></span><span><svg class="i"><use href="#dots"/></svg></span></div></div>
+          <div class="row"><span class="ai" style="--h:#a3e3c4"><svg class="i"><use href="#code"/></svg></span><div>Refactor the useAudioRecorder hook so it returns the level as a ref instead of state.</div><time>6:03 PM</time><div class="acts"></div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="pills">
+    <div class="pill-cell"><div class="fp idle"></div><small>Idle (always shown)</small></div>
+    <div class="pill-cell"><div class="fp rec"><span class="bars"><i style="height:5px"></i><i style="height:11px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:14px"></i><i style="height:6px"></i><i style="height:12px"></i><i style="height:4px"></i></span><span class="b"><svg class="i"><use href="#x"/></svg></span></div><small>Listening (hold)</small></div>
+    <div class="pill-cell"><div class="fp rec"><svg class="i"><use href="#lock"/></svg><span class="bars"><i style="height:7px"></i><i style="height:13px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:5px"></i></span><span class="b"><svg class="i"><use href="#x"/></svg></span><span class="b stop"><svg class="i"><use href="#stop"/></svg></span></div><small>Hands-free</small></div>
+    <div class="pill-cell"><div class="fp rec" style="color:var(--muted)">Writing it down</div><small>Transcribing</small></div>
+    <div class="pill-cell"><div class="fp err">Mic not found</div><small>Error</small></div>
+  </div>
+</section>
+</body>
+</html>

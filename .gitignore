@@ -1,6 +1,5 @@
 node_modules/
 dist/
-dist-electron/
-release/
-tmp-whisper-inspect/
-tmp-whisper-bin-x64.zip
+src-tauri/target/
+src-tauri/gen/
+*.log

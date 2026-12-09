@@ -11,6 +11,27 @@ the app UI directly.
 - Group changes by user-facing impact when possible.
 - Prefer concise bullet points over implementation details.
 
+## 2.0.0
+
+WhispARR 2.0 is a full rebuild: new app, new look, same idea. Hold a key, talk, and your words appear wherever you're typing. Everything still runs on your computer.
+
+- Rebuilt from scratch on Tauri. The download is much smaller, and the speech engine is built in, so there's no separate runtime to install.
+- Dictation is several times faster. The speech model stays loaded between dictations.
+- New Home with your history grouped by day, search, copy, and "transcribe again".
+- New pill at the bottom of the screen. Hold to talk, tap twice for hands-free, Esc to cancel, or click the pill.
+- Snippets: say a short cue like "my email" and get the full text.
+- Style: chats stay relaxed and email stays tidy. Coding apps get symbols and file names. These are plain rules, with no AI rewriting.
+- Paste-last shortcut, and an optional hands-free shortcut.
+- Dictionary entries now also help the speech model spell your words right.
+- Voice profiles keep working, with a better voice print. Profiles from 1.x need a quick retrain.
+- Three themes, each with its own layout: Night Ink (default), Studio and Graphite. Each has a light mode.
+- New icon.
+- Setup walks you through the speech model, mic, shortcut and a practice box. Help has a Getting started checklist and a tour.
+- Optional: lower other audio while you talk.
+- XP, levels, achievements and daily challenges are gone. Home shows plain stats: words, speed, streak and time saved.
+- The easter eggs are back and redone. Happy hunting.
+- Your 1.x dictionary, profiles and history can be imported during setup.
+
 ## 1.1.10
 
 - Fixed the macOS `Install everything` flow so the packaged `.dmg` release can provide a usable local runtime path instead of blocking on missing Homebrew or CMake setup.

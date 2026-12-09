@@ -1,0 +1,396 @@
+@import "@fontsource/press-start-2p";
+
+.egg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  overflow: hidden;
+}
+.egg-layer.egg-unlock,
+.egg-layer.egg-retro {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.egg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.egg-banner {
+  position: absolute;
+  top: 16%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 400 46px var(--h-font, Georgia, serif);
+  color: #fff;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+  animation: banner 6.2s ease both;
+}
+.egg-banner.small {
+  top: 18%;
+  font-size: 34px;
+  animation-duration: 8.6s;
+}
+@keyframes banner {
+  0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+  12% { opacity: 1; transform: none; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------------------------------------------------------- skeletons */
+
+.egg-skeletons {
+  background: radial-gradient(ellipse at 50% 110%, rgba(255, 120, 30, 0.22), transparent 60%), rgba(18, 8, 30, 0.55);
+  animation: fadeinout 9s ease both;
+}
+@keyframes fadeinout {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.egg-moon {
+  position: absolute;
+  top: 8%;
+  right: 12%;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fff7d6, #f2d16b 60%, #c9a24a);
+  box-shadow: 0 0 80px rgba(242, 209, 107, 0.55);
+}
+.conga {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  display: flex;
+  gap: 18px;
+  animation: conga 9s linear both;
+}
+@keyframes conga {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(calc(100vw + 10%)); }
+}
+.conga-slot {
+  animation: hop 0.36s ease-in-out 24 alternate;
+}
+@keyframes hop {
+  to { transform: translateY(-14px); }
+}
+.egg-skeleton {
+  width: 120px;
+  height: 190px;
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+}
+.sk-arm-l { transform-origin: 60px 78px; animation: armL 0.72s ease-in-out 12 alternate; }
+.sk-arm-r { transform-origin: 100px 78px; animation: armR 0.72s ease-in-out 12 alternate; }
+.sk-leg-l { transform-origin: 70px 138px; animation: legL 0.36s ease-in-out 24 alternate; }
+.sk-leg-r { transform-origin: 90px 138px; animation: legR 0.36s ease-in-out 24 alternate; }
+.sk-head { transform-origin: 80px 60px; animation: head 0.72s ease-in-out 12 alternate; }
+.sk-body { transform-origin: 80px 140px; animation: sway 0.72s ease-in-out 12 alternate; }
+@keyframes armL { from { transform: rotate(30deg); } to { transform: rotate(-70deg); } }
+@keyframes armR { from { transform: rotate(70deg); } to { transform: rotate(-30deg); } }
+@keyframes legL { from { transform: rotate(12deg); } to { transform: rotate(-22deg); } }
+@keyframes legR { from { transform: rotate(-12deg); } to { transform: rotate(22deg); } }
+@keyframes head { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+@keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.bat-fly {
+  position: absolute;
+  width: 70px;
+  animation: bat 6.5s ease-in-out both;
+}
+.bat-0 { top: 18%; animation-delay: 0.3s; }
+.bat-1 { top: 30%; animation-delay: 1.4s; width: 52px; }
+.bat-2 { top: 12%; animation-delay: 2.6s; width: 40px; }
+@keyframes bat {
+  0% { transform: translate(-120px, 40px); }
+  25% { transform: translate(25vw, -20px); }
+  50% { transform: translate(50vw, 50px); }
+  75% { transform: translate(75vw, -10px); }
+  100% { transform: translate(calc(100vw + 120px), 30px); }
+}
+.egg-bat { width: 100%; height: auto; display: block; }
+.egg-bat .bat-wing { transform-origin: 40px 18px; animation: flap 0.16s ease-in-out 40 alternate; }
+@keyframes flap { to { transform: scaleY(-0.6); } }
+
+.egg-fireworks {
+  background: radial-gradient(ellipse at 50% 120%, rgba(30, 40, 90, 0.5), rgba(4, 6, 20, 0.78));
+  animation: fadeinout 6.5s ease both;
+}
+
+/* ---------------------------------------------------------- santa */
+
+.egg-santa {
+  background: linear-gradient(180deg, rgba(8, 18, 40, 0.55), transparent 70%);
+  animation: fadeinout 9.5s ease both;
+}
+.snow i {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: #fff;
+  animation-name: snow;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+@keyframes snow {
+  to { transform: translate(40px, calc(100vh + 20px)); }
+}
+.sleigh-flight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  animation: flight 7.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.6s both;
+}
+@keyframes flight {
+  0% { transform: translate(-560px, 40vh) rotate(-8deg); }
+  50% { transform: translate(35vw, 10vh) rotate(0deg); }
+  100% { transform: translate(calc(100vw + 40px), 22vh) rotate(6deg); }
+}
+.egg-sleigh { width: 200px; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45)); }
+.team { display: flex; gap: 2px; margin-bottom: 44px; }
+.team > svg:nth-child(2) { margin-bottom: 10px; }
+.team > svg:nth-child(3) { margin-bottom: 20px; }
+.egg-reindeer { width: 96px; overflow: visible; }
+.egg-reindeer .rd-legs-front,
+.egg-reindeer .rd-legs-back { transform-origin: 60px 52px; animation: gallop 0.3s ease-in-out 26 alternate; }
+.egg-reindeer .rd-legs-back { animation-delay: -0.15s; }
+@keyframes gallop { from { transform: skewX(-18deg); } to { transform: skewX(18deg); } }
+.rd-nose { filter: drop-shadow(0 0 6px #ff3b30) drop-shadow(0 0 12px #ff3b30); }
+.sparkles { position: relative; width: 0; height: 0; }
+.sparkles i {
+  position: absolute;
+  bottom: -60px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff3c4;
+  box-shadow: 0 0 8px #f2d16b;
+  transform: translateX(-180px);
+  animation: sparkle 0.9s ease-out 8 both;
+}
+@keyframes sparkle {
+  from { opacity: 1; }
+  to { opacity: 0; transform: translate(-240px, 30px) scale(0.3); }
+}
+
+/* ---------------------------------------------------------- jumpscare */
+
+.egg-jumpscare {
+  background: #000;
+  animation: scare 1.5s ease both;
+}
+@keyframes scare {
+  0% { background: #fff; }
+  6% { background: #000; }
+  12% { background: #3a0000; }
+  18% { background: #000; }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.boo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  animation: shake 0.08s linear 10;
+}
+.boo .egg-ghost {
+  width: 78vmin;
+  animation: lunge 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  filter: drop-shadow(0 0 60px rgba(255, 60, 40, 0.5));
+}
+@keyframes lunge {
+  from { transform: scale(0.1) rotate(-20deg); }
+  to { transform: scale(1) rotate(0deg); }
+}
+@keyframes shake {
+  25% { transform: translate(6px, -4px); }
+  50% { transform: translate(-5px, 5px); }
+  75% { transform: translate(4px, 3px); }
+}
+
+/* ---------------------------------------------------------- retro */
+
+.egg-retro {
+  background: rgba(0, 0, 0, 0.82);
+  animation: fadeinout 3.8s ease both;
+}
+.retro-intro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-family: "Press Start 2P", monospace;
+  color: #fff;
+}
+.retro-title {
+  font-size: 34px;
+  color: #f2d16b;
+  text-shadow: 4px 4px 0 #b3402b;
+  animation: blink 0.5s steps(2) 5;
+}
+@keyframes blink { 50% { opacity: 0.2; } }
+.retro-sub { font-size: 10px; color: #a3e3c4; }
+.retro-run {
+  position: absolute;
+  bottom: 22%;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  animation: run 3.4s steps(34) both;
+}
+@keyframes run {
+  from { transform: translateX(-140px); }
+  to { transform: translateX(calc(100vw + 40px)); }
+}
+.coins { display: flex; gap: 26px; order: -1; }
+.coins i {
+  width: 14px;
+  height: 14px;
+  background: #f2d16b;
+  box-shadow: inset -3px -3px 0 #c9a24a;
+  animation: coin 0.4s steps(2) 6 both;
+}
+@keyframes coin { 50% { transform: scaleX(0.3); } }
+
+/* Retro mode itself: static, no constant motion. */
+:root[data-retro="on"] .page-head h1,
+:root[data-retro="on"] .home-top h1,
+:root[data-retro="on"] .brand .name,
+:root[data-retro="on"] h2.section,
+:root[data-retro="on"] .hero h3,
+:root[data-retro="on"] .modal h2,
+:root[data-retro="on"] .onair h3,
+:root[data-retro="on"] .counter {
+  font-family: "Press Start 2P", monospace !important;
+  letter-spacing: 0 !important;
+  line-height: 1.5 !important;
+}
+:root[data-retro="on"] .page-head h1,
+:root[data-retro="on"] .home-top h1 { font-size: 22px !important; }
+:root[data-retro="on"] h2.section,
+:root[data-retro="on"] .hero h3,
+:root[data-retro="on"] .onair h3 { font-size: 13px !important; }
+:root[data-retro="on"] .brand .name { font-size: 12px !important; }
+:root[data-retro="on"] .counter { font-size: 26px !important; }
+:root[data-retro="on"] {
+  --radius: 0px;
+  --radius-sm: 0px;
+}
+:root[data-retro="on"] .btn,
+:root[data-retro="on"] .chip,
+:root[data-retro="on"] .stat-chip,
+:root[data-retro="on"] .switch,
+:root[data-retro="on"] .switch::after,
+:root[data-retro="on"] .avatar,
+:root[data-retro="on"] .brand .mark,
+:root[data-retro="on"] .badge,
+:root[data-retro="on"] kbd {
+  border-radius: 0 !important;
+}
+:root[data-retro="on"] .btn.primary { box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55); }
+:root[data-retro="on"] .card,
+:root[data-retro="on"] .hero,
+:root[data-retro="on"] .hist-list { box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.4); }
+:root[data-retro="on"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px);
+}
+
+/* ---------------------------------------------------------- dev unlock */
+
+.egg-unlock {
+  background: rgba(0, 0, 0, 0.55);
+  display: grid;
+  place-items: center;
+  animation: fadeinout 4.2s ease both;
+}
+.unlock-card {
+  position: relative;
+  text-align: center;
+  padding: 26px 40px 30px;
+  border-radius: 20px;
+  background: var(--panel, #1c1a17);
+  border: 1px solid var(--line-strong, rgba(255, 255, 255, 0.15));
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  animation: popcard 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes popcard { from { transform: scale(0.7); opacity: 0; } }
+.unlock-card h2 { font: var(--h-weight, 400) 26px var(--h-font, Georgia, serif); margin: 8px 0 6px; color: var(--text, #fff); }
+.unlock-card p { margin: 0; color: var(--muted, #aaa); }
+.unlock-ghost { width: 120px; margin: 0 auto; animation: bob 0.9s ease-in-out 4 alternate; }
+.unlock-ghost .egg-ghost { width: 100%; }
+@keyframes bob { to { transform: translateY(-8px) rotate(3deg); } }
+.egg-confetti { position: absolute; inset: 0; pointer-events: none; }
+.egg-confetti i {
+  position: absolute;
+  top: 40%;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  animation: confetti 1.8s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+@keyframes confetti {
+  60% { opacity: 1; }
+  to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; }
+}
+
+/* the sidebar ghost reacting to clicks */
+.brand .mark.poke { animation: poke 0.28s ease; }
+@keyframes poke {
+  30% { transform: rotate(-14deg) scale(1.12); }
+  70% { transform: rotate(10deg) scale(0.96); }
+}
+
+/* ---------------------------------------------------------- pirate ship */
+
+.egg-ship {
+  background: linear-gradient(180deg, rgba(6, 14, 30, 0.7), rgba(10, 30, 60, 0.55));
+  animation: fadeinout 9s ease both;
+}
+.sea { position: absolute; inset: 0; }
+.waves {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 90px;
+  animation: waves 9s linear both;
+}
+@keyframes waves { to { transform: translateX(-50%); } }
+.ship-sail-across {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  animation: sailing 8.6s ease-in-out both;
+}
+@keyframes sailing {
+  0% { transform: translateX(-260px) rotate(-3deg); }
+  20% { transform: translateX(18vw) rotate(3deg); }
+  40% { transform: translateX(38vw) rotate(-3deg); }
+  60% { transform: translateX(58vw) rotate(3deg); }
+  80% { transform: translateX(78vw) rotate(-3deg); }
+  100% { transform: translateX(calc(100vw + 40px)) rotate(2deg); }
+}
+.ship-sail-across svg { width: 220px; filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4)); }
+.ship-sail { transform-origin: 104px 44px; animation: billow 1.2s ease-in-out 7 alternate; }
+@keyframes billow { to { transform: scaleX(1.06); } }

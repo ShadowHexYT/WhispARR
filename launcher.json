@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "whisparr",
+  "name": "WhispARR",
+  "type": "app",
+  "description": "Hold a key, talk, and your words are typed anywhere. Local dictation with whisper.cpp.",
+  "author": "Hunter",
+  "asset": "_x64-setup.exe",
+  "installArgs": [
+    "/S"
+  ],
+  "detectName": "WhispARR"
+}

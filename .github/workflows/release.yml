@@ -39,6 +39,27 @@ jobs:
         with:
           workspaces: src-tauri -> target
 
+      # whisper.cpp runs on the graphics card through Vulkan on Windows. Building needs the SDK
+      # (shader compiler), and the installer ships the Vulkan loader (vulkan-1.dll) so the app
+      # still starts on PCs without one; it then falls back to the processor.
+      - name: Vulkan SDK (Windows)
+        if: matrix.os == 'windows-latest'
+        uses: jakoch/install-vulkan-sdk-action@v1
+        with:
+          vulkan_version: latest
+          install_runtime: true
+          cache: true
+          stripdown: true
+
+      - name: Bundle the Vulkan loader (Windows)
+        if: matrix.os == 'windows-latest'
+        shell: bash
+        run: |
+          mkdir -p src-tauri/vulkan
+          cp "$VULKAN_SDK/runtime/x64/vulkan-1.dll" src-tauri/vulkan/vulkan-1.dll
+          # Short target dir: ggml's Vulkan shader generator otherwise trips MSBuild's 260-character path limit.
+          echo "CARGO_TARGET_DIR=C:\t" >> "$GITHUB_ENV"
+
       - name: Install frontend packages
         run: npm ci
 

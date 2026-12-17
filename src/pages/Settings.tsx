@@ -262,6 +262,14 @@ export function Settings(props: { section: SettingsSection; update: Update | nul
               <Dropdown value={s.language} onChange={(v) => set({ language: v })} options={languages.map(([value, label]) => ({ value, label }))} />
             </SetRow>
           </Group>
+          <Group title="Speed">
+            <SetRow
+              title="Use the graphics card"
+              sub={`About ten times faster when this ${mac ? "Mac" : "PC"} has one. Turn it off if dictation fails or games stutter while you talk; WhispARR then uses the processor.`}
+            >
+              <Switch on={s.useGpu} onChange={(v) => set({ useGpu: v })} />
+            </SetRow>
+          </Group>
           <div className="settings-group">
             <h3>Models</h3>
             <p className="muted" style={{ margin: "0 0 10px 4px", fontSize: 13 }}>
@@ -433,7 +441,7 @@ export function Settings(props: { section: SettingsSection; update: Update | nul
                 onClick={async () => {
                   setChecking(true);
                   try {
-                    const u = await check();
+                    const u = await check({ headers: { "Cache-Control": "no-cache" }, timeout: 15000 });
                     props.onCheckedUpdate(u);
                     toast(u ? `Version ${u.version} is ready` : "You're on the latest version");
                   } catch (e) {

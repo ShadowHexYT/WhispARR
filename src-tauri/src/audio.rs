@@ -249,6 +249,27 @@ pub fn has_speech(pcm: &[f32]) -> bool {
     peak > 0.02 && best_rms > 0.008 && active_windows >= 3
 }
 
+/// Cuts the quiet lead-in and tail (holding the key before you start talking, or after you
+/// finish). Whisper's time grows with clip length, so this is free speed. Keeps a short margin
+/// so the first and last syllables aren't clipped.
+pub fn trim_silence(pcm: &mut Vec<f32>) {
+    const WIN: usize = 320; // 20 ms
+    let margin = TARGET_RATE as usize * 3 / 10; // 300 ms
+    let rms: Vec<f32> = pcm.chunks(WIN).map(|c| (c.iter().map(|v| v * v).sum::<f32>() / c.len() as f32).sqrt()).collect();
+    let loudest = rms.iter().cloned().fold(0.0f32, f32::max);
+    if loudest <= 0.0 {
+        return;
+    }
+    let gate = (loudest * 0.08).max(0.004);
+    let (Some(first), Some(last)) = (rms.iter().position(|&r| r > gate), rms.iter().rposition(|&r| r > gate)) else { return };
+    let start = (first * WIN).saturating_sub(margin);
+    let end = ((last + 1) * WIN + margin).min(pcm.len());
+    if end > start && (start > 0 || end < pcm.len()) {
+        pcm.truncate(end);
+        pcm.drain(..start);
+    }
+}
+
 /// Normalises quiet recordings so whisper hears them clearly.
 pub fn normalize(pcm: &mut [f32]) {
     let peak = pcm.iter().fold(0.0f32, |m, v| m.max(v.abs()));

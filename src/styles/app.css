@@ -265,7 +265,8 @@ svg.ghost {
 ::-webkit-scrollbar-thumb {
   background: var(--panel-3);
   border-radius: 10px;
-  border: 3px solid var(--bg);
+  border: 3px solid transparent;
+  background-clip: padding-box;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
@@ -708,9 +709,13 @@ kbd {
 }
 :root[data-theme="graphite"] .main {
   background: var(--panel);
-  border-top-left-radius: 16px;
-  border-left: 1px solid var(--line);
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 0 10px 10px 0;
+}
+/* Keep the scrollbar inside the sheet's rounded corners. */
+:root[data-theme="graphite"] .main::-webkit-scrollbar-track {
+  margin: 12px 0;
 }
 :root[data-theme="studio"] .main {
   border-top: 1px solid var(--line);

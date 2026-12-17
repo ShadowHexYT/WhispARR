@@ -346,6 +346,7 @@ fn transcribe_and_paste(
     }
 
     engine.ensure_loaded(&store.models_dir(), &settings.model)?;
+    audio::trim_silence(pcm);
     audio::normalize(pcm);
     let prompt = text::prompt_from_dictionary(&store.data.lock().dictionary);
     let raw = engine.transcribe(pcm, &settings.language, &prompt)?;
@@ -465,14 +466,26 @@ mod tests {
         let model = std::path::PathBuf::from(std::env::var("WHISPARR_TEST_MODEL").expect("WHISPARR_TEST_MODEL"));
         let mut pcm = crate::audio::read_wav(std::path::Path::new(&wav)).unwrap();
         assert!(crate::audio::has_speech(&pcm));
+        let before = pcm.len();
+        crate::audio::trim_silence(&mut pcm);
+        println!("trimmed {:.1}s to {:.1}s", before as f32 / 16000.0, pcm.len() as f32 / 16000.0);
         crate::audio::normalize(&mut pcm);
         let engine = crate::engine::Engine::new();
+        engine.set_use_gpu(std::env::var("WHISPARR_TEST_CPU").is_err());
         let t = std::time::Instant::now();
         engine.ensure_loaded(model.parent().unwrap(), "base.en").unwrap();
         println!("load {:?}", t.elapsed());
-        let t = std::time::Instant::now();
-        let raw = engine.transcribe(&pcm, "en", "WhispARR.").unwrap();
-        println!("transcribe {:?} for {:.1}s audio", t.elapsed(), pcm.len() as f32 / 16000.0);
+        let mut raw = String::new();
+        for run in 1..=3 {
+            let t = std::time::Instant::now();
+            raw = engine.transcribe(&pcm, "en", "WhispARR.").unwrap();
+            println!("run {run}: transcribe {:?} for {:.1}s audio", t.elapsed(), pcm.len() as f32 / 16000.0);
+        }
+        for secs in [3usize, 6, 9] {
+            let t = std::time::Instant::now();
+            let part = engine.transcribe(&pcm[..secs * 16000], "en", "WhispARR.").unwrap();
+            println!("{secs}s clip: {:?} {part}", t.elapsed());
+        }
         println!("raw: {raw}");
         let snippets = vec![crate::store::Snippet { id: "1".into(), cue: "my email".into(), text: "sam@example.com".into(), created_at: chrono::Utc::now(), uses: 0 }];
         for style in ["formal", "casual", "very-casual"] {

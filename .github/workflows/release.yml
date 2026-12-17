@@ -46,7 +46,8 @@ jobs:
         if: matrix.os == 'windows-latest'
         uses: jakoch/install-vulkan-sdk-action@v1
         with:
-          vulkan_version: latest
+          # Pinned: 1.4.370's glslc fails on ggml's set_rows_q8_0_rte shader ("RoundingModeRTE ... specified multiple times").
+          vulkan_version: 1.4.363.0
           install_runtime: true
           cache: true
           stripdown: true

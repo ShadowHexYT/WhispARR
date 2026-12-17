@@ -1,7 +1,7 @@
 {
   "name": "whisparr",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.0.1",
   "type": "module",
   "description": "Local-only push-to-talk dictation for Windows and macOS.",
   "scripts": {

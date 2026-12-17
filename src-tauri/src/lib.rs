@@ -109,7 +109,8 @@ fn update_settings(app: AppHandle, store: St, engine: State<Arc<Engine>>, patch:
     let after: store::Settings = serde_json::from_value(merged).map_err(|e| e.to_string())?;
     store.update(|d| d.settings = after.clone());
     apply_bindings(&after);
-    if before.model != after.model {
+    if before.model != after.model || before.use_gpu != after.use_gpu {
+        engine.set_use_gpu(after.use_gpu);
         engine.unload();
         load_model_async(&app);
     }
@@ -560,6 +561,7 @@ pub fn run() {
             store.prune_history();
             let engine = Arc::new(Engine::new());
             let settings = store.settings();
+            engine.set_use_gpu(settings.use_gpu);
             apply_bindings(&settings);
 
             let (tx, rx) = channel::<Cmd>();

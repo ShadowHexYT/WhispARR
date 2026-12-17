@@ -26,6 +26,7 @@ export type Settings = {
   micDevice: string | null;
   model: string;
   language: string;
+  useGpu: boolean;
   sounds: boolean;
   soundVolume: number;
   pillAlways: boolean;

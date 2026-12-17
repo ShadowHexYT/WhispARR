@@ -66,6 +66,8 @@ pub struct Settings {
     pub mic_device: Option<String>,
     pub model: String,
     pub language: String,
+    /// Run the speech model on the graphics card when there is one (Vulkan on Windows, Metal on Mac).
+    pub use_gpu: bool,
     pub sounds: bool,
     pub sound_volume: f32,
     pub pill_always: bool,
@@ -103,6 +105,7 @@ impl Default for Settings {
             mic_device: None,
             model: "base.en".into(),
             language: "en".into(),
+            use_gpu: true,
             sounds: true,
             sound_volume: 0.5,
             pill_always: false,

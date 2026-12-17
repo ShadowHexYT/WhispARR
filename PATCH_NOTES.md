@@ -11,6 +11,15 @@ the app UI directly.
 - Group changes by user-facing impact when possible.
 - Prefer concise bullet points over implementation details.
 
+## 2.0.1
+
+- Much faster dictation: the speech model now runs on your graphics card (about ten times faster on an NVIDIA,
+  AMD or Intel GPU). Turn it off in Settings, Speech model, Speed if you'd rather use the processor.
+- Silence before and after you talk is cut before transcribing, so holding the key early costs nothing.
+- The model is warmed up when it loads, so the first dictation after launch is as quick as the rest.
+- Graphite theme: the page sheet now has rounded corners and an edge on every side.
+- Update checks run every hour.
+
 ## 2.0.0
 
 WhispARR 2.0 is a full rebuild: new app, new look, same idea. Hold a key, talk, and your words appear wherever you're typing. Everything still runs on your computer.

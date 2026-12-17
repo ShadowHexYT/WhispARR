@@ -241,15 +241,15 @@ export default function App() {
     mainRef.current?.scrollTo({ top: 0 });
   }, [page, section]);
 
-  // Quiet update check on start, then every 6 hours.
+  // Quiet update check 8 s after start, then every hour. Dev builds never check (installing would replace the real app).
   useEffect(() => {
-    if (!data.settings.autoUpdate) return;
+    if (!data.settings.autoUpdate || import.meta.env.DEV) return;
     const run = () =>
-      check()
+      check({ headers: { "Cache-Control": "no-cache" }, timeout: 15000 })
         .then((u) => u && setUpdate(u))
         .catch(() => {});
     const first = setTimeout(run, 8000);
-    const every = setInterval(run, 6 * 3600 * 1000);
+    const every = setInterval(run, 3600 * 1000);
     return () => {
       clearTimeout(first);
       clearInterval(every);

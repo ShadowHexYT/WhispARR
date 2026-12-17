@@ -5,7 +5,8 @@ use parking_lot::Mutex;
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 use tauri::{AppHandle, Emitter};
-use whisper_rs::{FullParams, SamplingStrategy, WhisperContext, WhisperContextParameters};
+use std::sync::atomic::{AtomicBool, Ordering};
+use whisper_rs::{FullParams, SamplingStrategy, WhisperContext, WhisperContextParameters, WhisperState};
 
 #[derive(Serialize, Clone)]
 #[serde(rename_all = "camelCase")]
@@ -53,18 +54,32 @@ pub fn catalog(models_dir: &Path) -> Vec<ModelInfo> {
         .collect()
 }
 
+struct Loaded {
+    id: String,
+    gpu: bool,
+    /// Holds the model too (it keeps the context alive). Reused between dictations: creating a state allocates every compute buffer (and on the
+    /// graphics card, sets up the backend), which costs more than a short clip takes to transcribe.
+    state: WhisperState,
+}
+
 pub struct Engine {
-    loaded: Mutex<Option<(String, WhisperContext)>>,
+    loaded: Mutex<Option<Loaded>>,
     pub loading: Mutex<bool>,
+    use_gpu: AtomicBool,
 }
 
 impl Engine {
     pub fn new() -> Self {
-        Self { loaded: Mutex::new(None), loading: Mutex::new(false) }
+        Self { loaded: Mutex::new(None), loading: Mutex::new(false), use_gpu: AtomicBool::new(true) }
+    }
+
+    /// Whether the next load may use the graphics card (Vulkan on Windows, Metal on Mac).
+    pub fn set_use_gpu(&self, on: bool) {
+        self.use_gpu.store(on, Ordering::Relaxed);
     }
 
     pub fn loaded_model(&self) -> Option<String> {
-        self.loaded.lock().as_ref().map(|(id, _)| id.clone())
+        self.loaded.lock().as_ref().map(|l| l.id.clone())
     }
 
     pub fn unload(&self) {
@@ -72,7 +87,8 @@ impl Engine {
     }
 
     pub fn ensure_loaded(&self, models_dir: &Path, id: &str) -> Result<(), String> {
-        if self.loaded.lock().as_ref().map(|(m, _)| m == id).unwrap_or(false) {
+        let gpu = self.use_gpu.load(Ordering::Relaxed);
+        if self.loaded.lock().as_ref().map(|l| l.id == id && l.gpu == gpu).unwrap_or(false) {
             return Ok(());
         }
         let path = model_path(models_dir, id).ok_or("Unknown model")?;
@@ -80,57 +96,79 @@ impl Engine {
             return Err("Speech model not downloaded yet".into());
         }
         *self.loading.lock() = true;
-        let mut params = WhisperContextParameters::default();
-        params.use_gpu(cfg!(target_os = "macos"));
-        let ctx = WhisperContext::new_with_params(&path.to_string_lossy(), params)
-            .map_err(|e| format!("Could not load the speech model: {e}"));
+        let r = Self::load(&path, gpu);
         *self.loading.lock() = false;
-        *self.loaded.lock() = Some((id.to_string(), ctx?));
+        let state = r?;
+        let mut loaded = Loaded { id: id.to_string(), gpu, state };
+        // One throwaway pass so the first real dictation doesn't pay for shader setup and
+        // buffer allocation (several seconds on a graphics card the first time).
+        let t = std::time::Instant::now();
+        let warm = vec![0.0f32; crate::audio::TARGET_RATE as usize * 2];
+        let _ = run(&mut loaded, &warm, "en", "");
+        log::info!("speech model {id} ready (gpu {gpu}), warm-up took {:?}", t.elapsed());
+        *self.loaded.lock() = Some(loaded);
         Ok(())
+    }
+
+    fn load(path: &Path, gpu: bool) -> Result<WhisperState, String> {
+        let mut params = WhisperContextParameters::default();
+        params.use_gpu(gpu);
+        // Flash attention is a big win on the graphics card and neutral to slightly slower on the CPU.
+        params.flash_attn(gpu);
+        let ctx = WhisperContext::new_with_params(&path.to_string_lossy(), params).map_err(|e| format!("Could not load the speech model: {e}"))?;
+        ctx.create_state().map_err(|e| format!("Could not load the speech model: {e}"))
     }
 
     /// `prompt` biases spelling toward dictionary words.
     pub fn transcribe(&self, pcm: &[f32], language: &str, prompt: &str) -> Result<String, String> {
-        let guard = self.loaded.lock();
-        let (model_id, ctx) = guard.as_ref().ok_or("Speech model not loaded")?;
-        let mut state = ctx.create_state().map_err(|e| e.to_string())?;
-        let mut params = FullParams::new(SamplingStrategy::Greedy { best_of: 1 });
-        let threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4).saturating_sub(2).clamp(2, 16);
-        params.set_n_threads(threads as i32);
-        let lang = if is_english_only(model_id) { "en" } else { language };
-        params.set_language(Some(if lang == "auto" { "auto" } else { lang }));
-        params.set_no_timestamps(true);
-        params.set_print_progress(false);
-        params.set_print_realtime(false);
-        params.set_print_special(false);
-        params.set_print_timestamps(false);
-        params.set_suppress_blank(true);
-        params.set_no_context(true);
-        if !prompt.is_empty() {
-            params.set_initial_prompt(prompt);
-        }
-        // Pad short clips: whisper hallucinates on very short input.
-        let mut audio = pcm.to_vec();
-        let min = crate::audio::TARGET_RATE as usize + crate::audio::TARGET_RATE as usize / 4;
-        if audio.len() < min {
-            audio.resize(min, 0.0);
-        }
-        // Whisper encodes a fixed 30 s window by default. Sizing it to the clip makes short
-        // dictations several times faster (50 frames per second, plus headroom).
-        let secs = audio.len() as f32 / crate::audio::TARGET_RATE as f32;
-        if secs < 26.0 {
-            let frames = ((secs * 50.0).ceil() as i32 + 64 + 63) / 64 * 64;
-            params.set_audio_ctx(frames.max(256));
-        }
-        state.full(params, &audio).map_err(|e| format!("Transcription failed: {e}"))?;
-        let mut text = String::new();
-        for seg in state.as_iter() {
-            if let Ok(s) = seg.to_str_lossy() {
-                text.push_str(&s);
-            }
-        }
-        Ok(text.trim().to_string())
+        let mut guard = self.loaded.lock();
+        let loaded = guard.as_mut().ok_or("Speech model not loaded")?;
+        run(loaded, pcm, language, prompt)
     }
+}
+
+fn threads() -> i32 {
+    // Measured on a 24-thread i7-13700K: 16 threads 1.45 s, 8 threads 1.95 s, 4 threads 3.4 s
+    // for a 15 s clip, so use nearly everything and leave two for the rest of the PC.
+    std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4).saturating_sub(2).clamp(2, 16) as i32
+}
+
+fn run(loaded: &mut Loaded, pcm: &[f32], language: &str, prompt: &str) -> Result<String, String> {
+    let mut params = FullParams::new(SamplingStrategy::Greedy { best_of: 1 });
+    params.set_n_threads(threads());
+    let lang = if is_english_only(&loaded.id) { "en" } else { language };
+    params.set_language(Some(if lang == "auto" { "auto" } else { lang }));
+    params.set_no_timestamps(true);
+    params.set_print_progress(false);
+    params.set_print_realtime(false);
+    params.set_print_special(false);
+    params.set_print_timestamps(false);
+    params.set_suppress_blank(true);
+    params.set_no_context(true);
+    if !prompt.is_empty() {
+        params.set_initial_prompt(prompt);
+    }
+    // Pad short clips: whisper hallucinates on very short input.
+    let mut audio = pcm.to_vec();
+    let min = crate::audio::TARGET_RATE as usize + crate::audio::TARGET_RATE as usize / 4;
+    if audio.len() < min {
+        audio.resize(min, 0.0);
+    }
+    // Whisper encodes a fixed 30 s window by default. Sizing it to the clip makes short
+    // dictations several times faster (50 frames per second, plus headroom).
+    let secs = audio.len() as f32 / crate::audio::TARGET_RATE as f32;
+    if secs < 26.0 {
+        let frames = ((secs * 50.0).ceil() as i32 + 64 + 63) / 64 * 64;
+        params.set_audio_ctx(frames.max(256));
+    }
+    loaded.state.full(params, &audio).map_err(|e| format!("Transcription failed: {e}"))?;
+    let mut text = String::new();
+    for seg in loaded.state.as_iter() {
+        if let Ok(s) = seg.to_str_lossy() {
+            text.push_str(&s);
+        }
+    }
+    Ok(text.trim().to_string())
 }
 
 #[derive(Serialize, Clone)]

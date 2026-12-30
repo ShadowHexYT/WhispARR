@@ -11,6 +11,10 @@ the app UI directly.
 - Group changes by user-facing impact when possible.
 - Prefer concise bullet points over implementation details.
 
+## 2.0.2
+
+- The Windows app and tray now use the matte microphone icon from FrozenKingdom.
+
 ## 2.0.1
 
 - Much faster dictation: the speech model now runs on your graphics card (about ten times faster on an NVIDIA,

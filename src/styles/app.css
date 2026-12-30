@@ -398,28 +398,8 @@ kbd {
   border-radius: 9px;
   display: grid;
   place-items: center;
-  background: var(--text);
+  background: url("../../design/icon.svg") center / contain no-repeat;
   flex: none;
-}
-.brand .mark svg.ghost {
-  width: 19px;
-  height: 19px;
-  color: var(--bg);
-  --ghost-cut: var(--text);
-}
-:root[data-theme="graphite"] .brand .mark {
-  background: linear-gradient(135deg, #a3e3c4, #7cc9ff);
-}
-:root[data-theme="graphite"] .brand .mark svg.ghost {
-  color: #0f1012;
-  --ghost-cut: #a3e3c4;
-}
-:root[data-theme="studio"] .brand .mark {
-  background: var(--accent);
-}
-:root[data-theme="studio"] .brand .mark svg.ghost {
-  color: #111;
-  --ghost-cut: var(--accent);
 }
 .brand .name {
   font: var(--h-weight) 20px var(--h-font);
@@ -600,10 +580,6 @@ kbd {
   width: 38px;
   height: 38px;
   border-radius: 11px;
-}
-:root[data-theme="studio"] .brand .mark svg.ghost {
-  width: 23px;
-  height: 23px;
 }
 :root[data-theme="studio"] .brand .name,
 :root[data-theme="studio"] .nav span,

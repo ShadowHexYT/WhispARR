@@ -1,6 +1,6 @@
 [package]
 name = "whisparr"
-version = "2.0.1"
+version = "2.0.2"
 description = "WhispARR: local-only push-to-talk dictation"
 authors = ["ShadowHexYT"]
 edition = "2021"

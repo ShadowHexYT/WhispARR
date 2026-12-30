@@ -4,7 +4,7 @@ import { check, type Update } from "@tauri-apps/plugin-updater";
 import { relaunch } from "@tauri-apps/plugin-process";
 import { useBoot, useEvent } from "./lib/api";
 import { useApplyTheme } from "./lib/theme";
-import { Ghost, Icon, type IconName } from "./lib/icons";
+import { Icon, type IconName } from "./lib/icons";
 import { Menu, Toasts, toast } from "./components/ui";
 import { Home } from "./pages/Home";
 import { Dictionary } from "./pages/Dictionary";
@@ -293,9 +293,7 @@ export default function App() {
       <div className="body">
         <aside className="side">
           <div className="brand">
-            <button className={`mark ${poke % 2 ? "poke" : poke ? "poke" : ""}`} key={poke} onClick={onMark} aria-label="WhispARR">
-              <Ghost />
-            </button>
+            <button className={`mark ${poke % 2 ? "poke" : poke ? "poke" : ""}`} key={poke} onClick={onMark} aria-label="WhispARR" />
             <span className="name">WhispARR</span>
           </div>
           <div className="nav-scroll">

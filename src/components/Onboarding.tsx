@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api, uid, useBoot, useEvent, useModelState } from "../lib/api";
-import { Ghost, Icon, profileColors } from "../lib/icons";
+import { Icon, profileColors } from "../lib/icons";
 import { Dropdown, Keys, ShortcutField, toast } from "./ui";
 import { MicPicker, MicTest, ModelList, themeOptions } from "../pages/Settings";
 import { Training } from "./Training";
@@ -42,9 +42,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
     <div className="onb">
       <aside className="onb-side">
         <div className="brand">
-          <div className="mark">
-            <Ghost />
-          </div>
+          <div className="mark" />
           <span className="name">WhispARR</span>
         </div>
         {stepNames.map((n, i) => (

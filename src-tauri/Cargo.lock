@@ -5487,11 +5487,12 @@ dependencies = [
 
 [[package]]
 name = "whisparr"
-version = "2.0.2"
+version = "2.0.3"
 dependencies = [
  "active-win-pos-rs",
  "arboard",
  "chrono",
+ "clipboard-win",
  "core-foundation 0.10.1",
  "core-graphics 0.24.0",
  "cpal",
@@ -5499,6 +5500,8 @@ dependencies = [
  "futures-util",
  "hound",
  "log",
+ "objc2-app-kit",
+ "objc2-foundation",
  "once_cell",
  "parking_lot",
  "regex",

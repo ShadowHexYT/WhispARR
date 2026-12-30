@@ -10,7 +10,7 @@ use crate::store::{today, HistoryEntry, Store};
 use crate::{engine::Engine, text, voice};
 use serde::Serialize;
 use std::sync::atomic::Ordering;
-use std::sync::mpsc::{Receiver, Sender};
+use std::sync::mpsc::{sync_channel, Receiver, Sender, SyncSender};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use tauri::{AppHandle, Emitter, Manager};
@@ -24,7 +24,7 @@ pub enum Cmd {
     PillToggle,
     PillCancel,
     TapTimeout(u64),
-    Finished,
+    Finished(u64, Result<Option<String>, String>),
     /// Start listening without dictating: voice training or a mic test.
     MonitorStart,
     MonitorStop(Sender<Result<Vec<f32>, String>>),
@@ -70,10 +70,41 @@ fn emit_pill(app: &AppHandle, phase: &'static str, message: Option<String>, elap
     crate::pill::on_phase(app, visible_phase);
 }
 
+enum Work {
+    Recording { id: u64, pcm: Vec<f32>, target: Option<ActiveApp>, duration_ms: u64 },
+    PasteLast(String, Option<ActiveApp>),
+}
+
+fn worker(ctx: &Ctx) -> SyncSender<Work> {
+    // Bound queued audio without blocking the hotkey loop on a slow model.
+    let (queue, jobs) = sync_channel(8);
+    let (app, store, engine, tx) = (ctx.app.clone(), ctx.store.clone(), ctx.engine.clone(), ctx.tx.clone());
+    std::thread::spawn(move || {
+        for job in jobs {
+            match job {
+                Work::Recording { id, mut pcm, target, duration_ms } => {
+                    let result = transcribe_and_paste(&app, &store, &engine, &mut pcm, target, duration_ms);
+                    if let Err(e) = &result {
+                        log::warn!("dictation failed: {e}");
+                    }
+                    let _ = tx.send(Cmd::Finished(id, result));
+                }
+                Work::PasteLast(text, target) => {
+                    let st = store.settings();
+                    if let Err(e) = paste::paste(&text, target.as_ref(), st.keep_in_clipboard, st.clipboard_history) {
+                        log::warn!("paste last failed: {e}");
+                    }
+                }
+            }
+        }
+    });
+    queue
+}
+
 pub fn run(ctx: Ctx, rx: Receiver<Cmd>) {
     let mut session: Option<Session> = None;
     let mut monitor: Option<Recorder> = None;
-    let mut busy = false;
+    let queue = worker(&ctx);
     let mut next_id = 1u64;
     let mut last_level_emit = Instant::now();
 
@@ -86,7 +117,7 @@ pub fn run(ctx: Ctx, rx: Receiver<Cmd>) {
                 let _ = ctx.app.emit("mic-level", s.recorder.level());
                 if s.started.elapsed() > MAX_RECORDING {
                     let s = session.take().unwrap();
-                    finish(&ctx, s, &mut busy);
+                    finish(&ctx, s, &queue);
                 }
             } else if let Some(m) = &monitor {
                 let _ = ctx.app.emit("mic-level", m.level());
@@ -99,7 +130,7 @@ pub fn run(ctx: Ctx, rx: Receiver<Cmd>) {
         };
         match cmd {
             Cmd::Hotkey(HotkeyEvent::DictateDown) => match &mut session {
-                None if !busy && monitor.is_none() => {
+                None if monitor.is_none() => {
                     session = start(&ctx, Mode::Hold, &mut next_id);
                 }
                 Some(s) if s.mode == Mode::Hold && s.tap_pending => {
@@ -110,7 +141,7 @@ pub fn run(ctx: Ctx, rx: Receiver<Cmd>) {
                 Some(s) if s.mode == Mode::HandsFree => {
                     let _ = s;
                     let s = session.take().unwrap();
-                    finish(&ctx, s, &mut busy);
+                    finish(&ctx, s, &queue);
                 }
                 _ => {}
             },
@@ -126,7 +157,7 @@ pub fn run(ctx: Ctx, rx: Receiver<Cmd>) {
                             });
                         } else {
                             let s = session.take().unwrap();
-                            finish(&ctx, s, &mut busy);
+                            finish(&ctx, s, &queue);
                         }
                     }
                 }
@@ -138,7 +169,7 @@ pub fn run(ctx: Ctx, rx: Receiver<Cmd>) {
                 }
             }
             Cmd::Hotkey(HotkeyEvent::HandsFree) | Cmd::PillToggle => match &mut session {
-                None if !busy && monitor.is_none() => {
+                None if monitor.is_none() => {
                     session = start(&ctx, Mode::HandsFree, &mut next_id);
                 }
                 Some(s) if s.mode == Mode::Hold && !matches!(cmd, Cmd::PillToggle) => {
@@ -148,7 +179,7 @@ pub fn run(ctx: Ctx, rx: Receiver<Cmd>) {
                 }
                 Some(_) => {
                     let s = session.take().unwrap();
-                    finish(&ctx, s, &mut busy);
+                    finish(&ctx, s, &queue);
                 }
                 _ => {}
             },
@@ -166,14 +197,22 @@ pub fn run(ctx: Ctx, rx: Receiver<Cmd>) {
                 }
             }
             Cmd::Hotkey(HotkeyEvent::PasteLast) => {
+                let target = paste::active_app();
                 let last = ctx.store.data.lock().history.iter().find(|h| h.status != "rejected").map(|h| h.text.clone());
                 if let Some(t) = last {
-                    let st = ctx.store.settings();
-                    let _ = paste::paste(&t, st.keep_in_clipboard, st.clipboard_history);
+                    if queue.try_send(Work::PasteLast(t, target)).is_err() && session.is_none() {
+                        emit_pill(&ctx.app, "error", Some("Paste queue unavailable".into()), 0);
+                    }
                 }
             }
-            Cmd::Finished => {
-                busy = false;
+            Cmd::Finished(id, result) => {
+                // Older results still reach history, but cannot hide a newer recording.
+                if id + 1 == next_id && session.is_none() {
+                    match result {
+                        Ok(msg) => emit_pill(&ctx.app, "done", msg, 0),
+                        Err(e) => emit_pill(&ctx.app, "error", Some(e), 0),
+                    }
+                }
             }
             Cmd::MonitorStart => {
                 if session.is_none() && monitor.is_none() {
@@ -253,29 +292,21 @@ fn cancel(ctx: &Ctx, s: Session, message: Option<String>) {
     }
 }
 
-fn finish(ctx: &Ctx, s: Session, busy: &mut bool) {
+fn finish(ctx: &Ctx, s: Session, queue: &SyncSender<Work>) {
     restore(&s);
     let duration_ms = s.started.elapsed().as_millis() as u64;
     let target = s.target;
-    let mut pcm = s.recorder.finish();
+    let pcm = s.recorder.finish();
     if duration_ms < 250 || !audio::has_speech(&pcm) {
         emit_pill(&ctx.app, "error", Some("Didn't hear anything".into()), 0);
         return;
     }
-    *busy = true;
-    emit_pill(&ctx.app, "transcribing", None, duration_ms);
-    let (app, store, engine, tx) = (ctx.app.clone(), ctx.store.clone(), ctx.engine.clone(), ctx.tx.clone());
-    std::thread::spawn(move || {
-        let result = transcribe_and_paste(&app, &store, &engine, &mut pcm, target, duration_ms);
-        match result {
-            Ok(msg) => emit_pill(&app, "done", msg, 0),
-            Err(e) => {
-                log::warn!("dictation failed: {e}");
-                emit_pill(&app, "error", Some(e), 0);
-            }
-        }
-        let _ = tx.send(Cmd::Finished);
-    });
+    let job = Work::Recording { id: s.id, pcm, target, duration_ms };
+    if queue.try_send(job).is_err() {
+        emit_pill(&ctx.app, "error", Some("Could not queue recording. Try again".into()), 0);
+    } else {
+        emit_pill(&ctx.app, "transcribing", None, duration_ms);
+    }
 }
 
 fn style_for(store: &Store, app: Option<&str>) -> String {
@@ -359,15 +390,9 @@ fn transcribe_and_paste(
     let (status, message) = if rejected {
         ("rejected", Some("Didn't sound like you, so nothing was typed".to_string()))
     } else {
-        let still_there = match (&target, paste::active_app()) {
-            (Some(t), Some(now)) => t.window_id == now.window_id || t.pid == now.pid,
-            _ => true,
-        };
-        if still_there {
-            paste::paste(&final_text, settings.keep_in_clipboard, settings.clipboard_history)?;
+        if paste::paste(&final_text, target.as_ref(), settings.keep_in_clipboard, settings.clipboard_history)? {
             ("pasted", None)
         } else {
-            paste::set_clipboard(&final_text, settings.clipboard_history)?;
             let key = if cfg!(target_os = "macos") { "Cmd + V" } else { "Ctrl + V" };
             ("copied", Some(format!("Copied. Press {key} to paste")))
         }

@@ -11,6 +11,11 @@ the app UI directly.
 - Group changes by user-facing impact when possible.
 - Prefer concise bullet points over implementation details.
 
+## 2.0.3
+
+- Back-to-back dictations and Paste Last now run in order. Finishing an earlier recording no longer hides a newer one.
+- WhispARR checks the target window before pasting and avoids restoring old clipboard text over a newer copy.
+
 ## 2.0.2
 
 - The Windows app and tray now use the matte microphone icon from FrozenKingdom.
